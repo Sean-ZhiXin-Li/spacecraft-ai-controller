@@ -12,7 +12,7 @@ A research sandbox for **recoverable orbital insertion in simplified 2D dynamics
 
 [High-resolution static figure](docs/assets/orbital_transfer_1201/transfer.png) · [Reproduce and inspect the exported solver states](docs/orbital_transfer_demo.md) · [Provenance manifest](docs/assets/orbital_transfer_1201/provenance.json)
 
-The [whole-holdout geometry figure](development_results/multiregime_transfer_2026-10-23_holdout/comparison.png) retains all 24 paired starts, including no-plan cases: matched outward **11/24** vs bidirectional **24/24** capture and sampled survival. One selected replay is an explanation, not a new success-rate estimate. [Raw records](development_results/multiregime_transfer_2026-10-23_holdout/runs.jsonl) · [Configuration](development_results/multiregime_transfer_2026-10-23_holdout/configuration.json) · [Media audit](docs/readme_evidence.md#media-audit)
+The [whole-holdout geometry figure](development_results/multiregime_transfer_2026-10-23_holdout/comparison.png) retains all 24 paired starts, including no-plan cases: matched outward **11/24** vs bidirectional **24/24** capture and sampled survival. One selected replay is an explanation, not a new success-rate estimate. [Holdout summary](development_results/multiregime_transfer_2026-10-23_holdout/summary.json) · [Raw records](development_results/multiregime_transfer_2026-10-23_holdout/runs.jsonl) · [Configuration](development_results/multiregime_transfer_2026-10-23_holdout/configuration.json) · [Media audit](docs/readme_evidence.md#media-audit)
 
 ## Current evidence
 
@@ -107,6 +107,8 @@ Numerical experiment CLIs deliberately refuse existing output directories. Use t
 - **Authority and safety:** simulator capture, sampled survival and observed reserve compliance are distinct measurements. No formal safety, hardware validation, arbitrary-fault tolerance or deployment readiness follows. The development departure-speed constraint is not the frozen Final Veto monitor.
 
 Immediate questions are mission-level time/resource negotiation across feasible arcs, trustworthy estimation without a clean coast interval, and recovery actions with measured costs and authority boundaries. A learned warm start or feasibility model would be useful only if tested on disjoint trajectory tasks against the explicit optimizer with equal information and constraints.
+
+The Final Veto ablation raised a specific recovery question: after rejecting a hazardous nominal action, how should the system choose among continuing, adjusting, recovering, retreating, entering safe mode, or terminating?
 
 ## Long-Term Vision
 

@@ -68,23 +68,31 @@ class TransferTests(unittest.TestCase):
         self.assertFalse(result['reserve_violation'])
 
     def test_recorded_experiments_and_protection(self):
-        root=Path(__file__).resolve().parents[1]
-        for label in ('development','extended_development','holdout'):
-            directory=root/f'development_results/multiregime_transfer_2026-10-23_{label}'
-            if not directory.exists():
-                continue
-            for filename in ('artifact_hashes.json','report_hashes.json'):
-                if not (directory/filename).exists():
-                    continue
-                for name,digest in json.loads((directory/filename).read_text()).items():
-                    self.assertEqual(hashlib.sha256((directory/name).read_bytes()).hexdigest(),digest)
-            summary=json.loads((directory/'summary.json').read_text())
-            self.assertEqual(summary['protected_before'],summary['protected_after'])
-            rows=[json.loads(line) for line in (directory/'runs.jsonl').read_text().splitlines()]
-            self.assertEqual(len(rows),summary['comparisons'])
-            for i in range(0,len(rows),3):
-                self.assertEqual(rows[i]['case'],rows[i+1]['case'])
-                self.assertEqual(rows[i]['case'],rows[i+2]['case'])
+        root = Path(__file__).resolve().parents[1] / 'development_results'
+        methods = ['legacy', 'matched_outward', 'bidirectional']
+        for label in ('development', 'extended_development', 'holdout'):
+            with self.subTest(experiment=label):
+                directory = root / f'multiregime_transfer_2026-10-23_{label}'
+                manifests = {'artifact_hashes.json': {
+                    'configuration.json', 'implementation_snapshot.py', 'runs.jsonl', 'summary.json'
+                }}
+                if label == 'holdout':
+                    manifests['report_hashes.json'] = {'comparison.json', 'comparison.png'}
+                for filename, expected in manifests.items():
+                    hashes = json.loads((directory / filename).read_text())
+                    self.assertEqual(set(hashes), expected, filename)
+                    for name, digest in hashes.items():
+                        self.assertEqual(hashlib.sha256((directory / name).read_bytes()).hexdigest(),
+                                         digest, name)
+
+                summary = json.loads((directory / 'summary.json').read_text())
+                cases = json.loads((directory / 'configuration.json').read_text())['cases']
+                rows = [json.loads(line) for line in (directory / 'runs.jsonl').read_text().splitlines()]
+                self.assertEqual(summary['protected_before'], summary['protected_after'])
+                self.assertEqual(len(cases), summary['tasks'])
+                self.assertEqual(len(rows), summary['comparisons'])
+                self.assertEqual([(r['case'], r['method']) for r in rows],
+                                 [(case, method) for case in cases for method in methods])
 
 
 if __name__=='__main__':

@@ -20,12 +20,16 @@ This index points readers to the current 2D orbital-insertion research trail whi
 
 ## Current Research State
 
+The October 2026 development work covers fuel-constrained transfer, navigation faults and bidirectional planning. The [latest transfer log](../project_log/2026-10-23_multiregime_transfer_planning.md) distinguishes the original 1,100-day search failures from the 4,400-day comparison. The open question is how to trade mission time against propellant while preserving capture and survival.
+
+## Historical Phase Benchmark
+
 - Phase34 is the fixed terminal/post-cross controller result.
 - Phase36B tested transfer-family variants on the full 24-case reduced benchmark and did not expand crossings beyond the Phase34 baseline.
 - Phase36C diagnosed the remaining `16 / 24` non-crossing cases and prepared the next planner-level search space.
 - Phase37A tested radial commitment timing and bounded radial magnitude over `144` rollouts, creating `0` new crossings on the baseline non-crossing cases.
 - Phase37B tested weak tangential shaping as a subset diagnostic. It created `0 / 4` selected-case crossings and preserved only `4 / 8` regression crossings, so it should not be expanded blindly.
-- Phase38 should analyze the failed crossing-basin expansion evidence before any new controller implementation.
+- The proposed Phase38 analysis concerns crossing-basin expansion in this benchmark, separate from the variable-mass transfer experiments.
 
 Primary current references:
 
